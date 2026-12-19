@@ -56,6 +56,7 @@ the real services against a private SQLite database and a fake clock.
 | POST | `/api/ingest` | device key | One reading, idempotent on `clientReadingId` |
 | POST | `/api/ingest/batch` | device key | Up to 500 readings, per-item rejects reported |
 | GET | `/api/rules` | admin | Threshold rules |
+| GET | `/api/rules/{id}` | admin | One rule with its target and window |
 | POST | `/api/rules` | admin | Creates a rule |
 | PUT | `/api/rules/{id}` | admin | Updates a rule |
 | DELETE | `/api/rules/{id}` | admin | Deletes a rule |

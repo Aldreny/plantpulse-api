@@ -1,0 +1,36 @@
+## Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+## Local databases
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+
+## IDE and tooling
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+## Test and coverage output
+TestResults/
+coverage*.json
+coverage*.xml
+*.trx
+
+## OS noise
+.DS_Store
+Thumbs.db
+
+## Local secrets
+.env
+.env.local
+appsettings.Local.json

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlantPulse - live plant telemetry</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">PP</span>
+        <div>
+            <h1>PlantPulse</h1>
+            <p>Live device telemetry</p>
+        </div>
+    </div>
+    <div class="connection">
+        <span id="connection-dot" class="dot dot-wait"></span>
+        <span id="connection-text">connecting</span>
+    </div>
+</header>
+
+<main>
+    <section class="stats" aria-label="Plant summary">
+        <article class="stat">
+            <span class="stat-label">Devices online</span>
+            <strong id="stat-online">-</strong>
+            <span class="stat-hint" id="stat-total">of -</span>
+        </article>
+        <article class="stat">
+            <span class="stat-label">Open alerts</span>
+            <strong id="stat-open">-</strong>
+            <span class="stat-hint">unresolved</span>
+        </article>
+        <article class="stat stat-critical">
+            <span class="stat-label">Critical</span>
+            <strong id="stat-critical">-</strong>
+            <span class="stat-hint">needs attention</span>
+        </article>
+        <article class="stat">
+            <span class="stat-label">Last update</span>
+            <strong id="stat-updated">-</strong>
+            <span class="stat-hint">server time</span>
+        </article>
+    </section>
+
+    <section class="layout">
+        <div class="panel devices-panel">
+            <div class="panel-head">
+                <h2>Devices</h2>
+                <span class="panel-hint">click a device to chart it</span>
+            </div>
+            <div id="device-list" class="device-list"></div>
+        </div>
+
+        <div class="panel chart-panel">
+            <div class="panel-head">
+                <h2 id="chart-title">Trend</h2>
+                <div class="range-switch" role="group" aria-label="Chart window">
+                    <button data-minutes="15">15m</button>
+                    <button data-minutes="60" class="active">1h</button>
+                    <button data-minutes="360">6h</button>
+                </div>
+            </div>
+            <canvas id="chart" height="320"></canvas>
+            <div class="chart-legend">
+                <span><i class="swatch temp"></i> Temperature (C)</span>
+                <span><i class="swatch limit"></i> Critical limit 80 C</span>
+            </div>
+        </div>
+
+        <div class="panel alerts-panel">
+            <div class="panel-head">
+                <h2>Alerts</h2>
+                <span class="panel-hint">newest first</span>
+            </div>
+            <div id="alert-list" class="alert-list"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <span>Data comes from <code>GET /api/dashboard/summary</code> and the SignalR hub at <code>/hubs/telemetry</code>.</span>
+    <span>Read-only view. Ingestion needs a device key, management needs an operator login.</span>
+</footer>
+
+<script src="vendor/signalr.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

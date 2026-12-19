@@ -1,0 +1,38 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "PlantPulse!2026"
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - plantpulse-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  api:
+    build:
+      context: .
+      dockerfile: src/PlantPulse.Api/Dockerfile
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__Provider: SqlServer
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PlantPulse;User Id=sa;Password=PlantPulse!2026;TrustServerCertificate=True"
+      Jwt__Key: "compose-signing-key-change-me-in-production-1234"
+      Seed__AdminEmail: "admin@plantpulse.dev"
+      Seed__AdminPassword: "Admin12345"
+      Simulator__Enabled: "true"
+    ports:
+      - "8080:8080"
+
+volumes:
+  plantpulse-data:
